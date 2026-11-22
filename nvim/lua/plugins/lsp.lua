@@ -110,6 +110,23 @@ return {
         end
       })
 
+      -- Load the project's @effect/language-service plugin into ts_ls.
+      -- ts_ls only loads tsconfig plugins when they are passed in init_options.
+      vim.lsp.config('ts_ls', {
+        before_init = function(_, config)
+          local root = config.root_dir
+          if not root then
+            return
+          end
+          if vim.uv.fs_stat(root .. '/node_modules/@effect/language-service') then
+            config.init_options = config.init_options or {}
+            config.init_options.plugins = {
+              { name = '@effect/language-service', location = root },
+            }
+          end
+        end,
+      })
+
       vim.lsp.config('lua_ls', {
         settings = {
           Lua = {
