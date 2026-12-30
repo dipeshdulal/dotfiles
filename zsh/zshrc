@@ -220,6 +220,9 @@ fi
 # opencode
 export PATH="$HOME/.opencode/bin:$PATH"
 
+# blood
+export PATH="$HOME/.blood/bin:$PATH"
+
 # >>> conda initialize >>>
 # !! Contents within this block are managed by 'conda init' !!
 __conda_setup="$("$HOME/miniforge3/bin/conda" 'shell.zsh' 'hook' 2> /dev/null)"
@@ -266,3 +269,6 @@ fi
 
 # Added by the Hunk installer (https://hunk.dev)
 export PATH='/home/dipesh/.hunk/bin':"$PATH"
+
+# blood: clang wrapper pointing at wgpu-native for pkg/ui
+export BLOOD_CC="$HOME/.local/bin/wgpu-clang"

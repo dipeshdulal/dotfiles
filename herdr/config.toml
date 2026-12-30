@@ -16,6 +16,11 @@ panel_bg = "black"
 # -c "#{pane_current_path}".
 new_cwd = "follow"
 
+# Render pane images (Kitty graphics protocol) in the outer terminal.
+# On by default; Herdr draws the images itself, so the outer terminal
+# (e.g. Ghostty) just has to support the protocol. false turns it off.
+kitty_graphics = true
+
 [ui]
 show_agent_labels_on_pane_borders = true
 accent = "blue"
@@ -48,10 +53,11 @@ detach = "prefix+d"            # tmux: prefix d   (herdr default was prefix+q)
 rename_tab = "prefix+comma"    # tmux: prefix ,   (herdr default was prefix+shift+t)
 close_tab = "prefix+ampersand" # tmux: prefix &   (herdr default was prefix+shift+x)
 
-# Direct ctrl+h/j/k/l is handled by the vim-herdr-navigation plugin (see the
-# commented [[keys.command]] blocks at the bottom) so it also drives nvim
-# splits seamlessly. Keep prefix+h/j/k/l as a fallback to step out of non-vim
-# TUIs (lazygit, k9s...).
+# Direct ctrl+h/j/k/l is handled by the vim-herdr-navigation plugin (install
+# with `herdr plugin install -y paulbkim-dev/vim-herdr-navigation`, see the
+# [[keys.command]] blocks below) so it also drives nvim splits seamlessly.
+# Keep prefix+h/j/k/l as a fallback to step out of non-vim TUIs (lazygit,
+# k9s...).
 focus_pane_left = "prefix+h"
 focus_pane_down = "prefix+j"
 focus_pane_up = "prefix+k"
@@ -71,43 +77,41 @@ split_vertical = "prefix+|"    # prefix + |  (tmux-plugin convention)
 split_horizontal = "prefix+minus"
 
 # ---------------------------------------------------------------------------
-# Disabled until vim-herdr-navigation is restored.
-#
-# These four binds forward ctrl+h/j/k/l into nvim splits when the focused pane
-# is vim/nvim, and otherwise move the herdr pane. The plugin lived at
-# ~/projects/vim-herdr-navigation on archtower and is inside
-# ~/Backups/archtower/archtower-home-*.tar.zst. Restore it, run
-#   herdr plugin link <path>
-# then uncomment. Without the plugin these binds error on every keypress.
-#
-# [[keys.command]]
-# key = "ctrl+h"
-# type = "plugin_action"
-# command = "vim-herdr-navigation.left"
-# description = "navigate left (vim/herdr)"
-#
-# [[keys.command]]
-# key = "ctrl+j"
-# type = "plugin_action"
-# command = "vim-herdr-navigation.down"
-# description = "navigate down (vim/herdr)"
-#
-# [[keys.command]]
-# key = "ctrl+k"
-# type = "plugin_action"
-# command = "vim-herdr-navigation.up"
-# description = "navigate up (vim/herdr)"
-#
-# [[keys.command]]
-# key = "ctrl+l"
-# type = "plugin_action"
-# command = "vim-herdr-navigation.right"
-# description = "navigate right (vim/herdr)"
+# ctrl+h/j/k/l navigation across nvim splits and herdr panes.
+# These four binds forward ctrl+h/j/k/l into nvim when the focused pane is
+# vim/nvim, and otherwise move the herdr pane. Requires the plugin:
+#   herdr plugin install -y paulbkim-dev/vim-herdr-navigation
 # ---------------------------------------------------------------------------
 
-[experimental]
-# Enable Kitty graphics protocol support for inline images in Herdr panes.
-kitty_graphics = true
+[[keys.command]]
+key = "ctrl+h"
+type = "plugin_action"
+command = "vim-herdr-navigation.left"
+description = "navigate left (vim/herdr)"
+
+[[keys.command]]
+key = "ctrl+j"
+type = "plugin_action"
+command = "vim-herdr-navigation.down"
+description = "navigate down (vim/herdr)"
+
+[[keys.command]]
+key = "ctrl+k"
+type = "plugin_action"
+command = "vim-herdr-navigation.up"
+description = "navigate up (vim/herdr)"
+
+[[keys.command]]
+key = "ctrl+l"
+type = "plugin_action"
+command = "vim-herdr-navigation.right"
+description = "navigate right (vim/herdr)"
+# ---------------------------------------------------------------------------
+
+# ---------------------------------------------------------------------------
+# kitty_graphics lives under [terminal] now (it was legacy-accepted under
+# [experimental]); see the [terminal] block above.
+# ---------------------------------------------------------------------------
 
 # ---------------------------------------------------------------------------
 # Preserved from the archtower config, inactive. Swap it in by replacing the

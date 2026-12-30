@@ -52,7 +52,7 @@ and herdr's `*.log` / `*.sock` / `session.json` runtime state.
 3. **nvim plugins** — launch `nvim`; lazy.nvim restores from `nvim/lazy-lock.json`.
 4. **tmux plugins** — `git clone https://github.com/tmux-plugins/tpm ~/.tmux/plugins/tpm`,
    then `tmux source ~/.tmux.conf` and `prefix+I`.
-5. **herdr navigation** — `herdr plugin link ~/projects/vim-herdr-navigation`.
+5. **herdr navigation** — `herdr plugin install -y paulbkim-dev/vim-herdr-navigation` (or `herdr plugin link <local-checkout>`).
 6. **desktop** — `./desktop/setup.sh` installs Nautilus + previews and makes it
    the default file manager.
 7. **screenshots** — `yay -S --needed omasnap-bin tesseract tesseract-data-eng`

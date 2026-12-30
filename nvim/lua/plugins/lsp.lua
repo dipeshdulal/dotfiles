@@ -149,6 +149,27 @@ return {
       vim.lsp.config('null-ls', {})
       vim.lsp.config('GitHub Copilot', {})
 
+      -- Blood language server (`blood lsp --stdio`): diagnostics, hover, goto definition,
+      -- document/workspace symbols, folding. Read-only for now (no completion/format/rename).
+      local blood_bin = vim.fn.exepath('blood')
+      if blood_bin == '' then
+        blood_bin = vim.fn.expand('~/.blood/bin/blood')
+      end
+      vim.lsp.config('blood', {
+        cmd = { blood_bin, 'lsp' },
+        filetypes = { 'blood' },
+        root_dir = function(bufnr, on_dir)
+          local name = vim.api.nvim_buf_get_name(bufnr)
+          local root = vim.fs.root(name, 'workspace.blood')
+            or vim.fs.root(name, 'package.blood')
+            or vim.fs.root(name, '.git')
+          if root then
+            on_dir(root)
+          end
+        end,
+      })
+      vim.lsp.enable('blood')
+
       require('mason-lspconfig').setup({
         ensure_installed = {
           "gopls",

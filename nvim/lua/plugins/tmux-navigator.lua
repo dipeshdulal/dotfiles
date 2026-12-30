@@ -36,7 +36,17 @@ return {
       if bin == nil or bin == "" then
         bin = "herdr"
       end
-      vim.fn.system({ bin, "pane", "focus", "--direction", dir, "--current" })
+      -- Target this pane explicitly: `--current` resolves to the server's
+      -- globally focused pane, which is not necessarily the one we are in.
+      vim.fn.system({ bin, "pane", "focus", "--direction", dir, "--pane", vim.env.HERDR_PANE_ID })
+      return true
+    end
+
+    local function herdr_app(dir)
+      if vim.env.HC_TERMINAL_ID == nil or vim.env.HC_TERMINAL_ID == "" then
+        return false
+      end
+      vim.fn.system({ "herdr-app", "do", "pane.go", "--direction", dir })
       return true
     end
 
@@ -60,6 +70,9 @@ return {
         return
       end
       if herdr(dir) then
+        return
+      end
+      if herdr_app(dir) then
         return
       end
       tmux(dir)

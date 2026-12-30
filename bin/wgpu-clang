@@ -1,0 +1,15 @@
+#!/usr/bin/env bash
+# Clang wrapper for Blood's ui package on Linux with wgpu-native unpacked under
+# ~/.local/wgpu-native (see pkg/ui/README.md).
+#
+# Blood validates every header listed in clang's dependency files (`-MD`) and
+# rejects headers outside the package root. Passing the wgpu-native include dir
+# with -isystem plus -MMD keeps those third-party headers out of the dep files
+# while normal compiles still see them.
+prefix="$HOME/.local/wgpu-native"
+args=()
+for a in "$@"; do
+  [[ "$a" == "-MD" ]] && a="-MMD"
+  args+=("$a")
+done
+exec clang -DUI_LINUX_HAS_WGPU=1 -isystem "$prefix/include" -L"$prefix/lib" -Wl,-rpath,"$prefix/lib" "${args[@]}"

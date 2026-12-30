@@ -112,6 +112,7 @@ fi
 
 echo "bin"
 link bin/herdr-sessionizer.sh "$HOME/.local/bin/herdr-sessionizer.sh"
+link bin/wgpu-clang "$HOME/.local/bin/wgpu-clang"
 
 cat <<'EOF'
 
@@ -124,7 +125,7 @@ Done. Remaining manual steps:
   3. nvim plugins Launch `nvim`; lazy.nvim restores from nvim/lazy-lock.json.
   4. tmux plugins git clone https://github.com/tmux-plugins/tpm \
                     ~/.tmux/plugins/tpm && tmux source ~/.tmux.conf, then prefix+I
-  5. herdr nav    herdr plugin link ~/projects/vim-herdr-navigation
+  5. herdr nav    herdr plugin install -y paulbkim-dev/vim-herdr-navigation
   6. desktop      ./desktop/setup.sh  (Nautilus file manager + previews)
   7. input        ./fcitx5/setup.sh   (Fcitx5 + Mozc + m17n: Japanese and
                                        Nepali typing)

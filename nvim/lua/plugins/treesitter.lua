@@ -18,13 +18,25 @@ return {
         end
       end
 
+      -- Register the Blood grammar (mirror repo with pre-generated parser).
+      local function register_blood()
+        require("nvim-treesitter.parsers").blood = {
+          install_info = { url = "https://github.com/anomalyco/tree-sitter-blood" },
+        }
+      end
+      vim.api.nvim_create_autocmd("User", {
+        pattern = "TSUpdate",
+        callback = register_blood,
+      })
+      register_blood()
+
       require("nvim-treesitter").setup()
 
       -- install parsers (new `main`-branch API; replaces old `ensure_installed`)
       require("nvim-treesitter").install({
         "c", "lua", "javascript", "html",
         "go", "dart", "typescript", "python",
-        "vimdoc", "vim",
+        "vimdoc", "vim", "blood",
       })
 
       -- highlighting + indent are no longer modules on `main`;
@@ -33,13 +45,20 @@ return {
         pattern = {
           "c", "lua", "javascript", "html",
           "go", "dart", "typescript", "python",
-          "vimdoc", "vim",
+          "vimdoc", "vim", "blood",
         },
         callback = function()
           -- treesitter highlighting
           pcall(vim.treesitter.start)
-          -- treesitter-based indent (experimental)
-          vim.bo.indentexpr = "v:lua.require'nvim-treesitter'.indentexpr()"
+          if vim.bo.filetype == "blood" then
+            -- Blood has its own indentexpr (indent/blood.lua); only add folds here.
+            vim.wo[0][0].foldmethod = "expr"
+            vim.wo[0][0].foldexpr = "v:lua.vim.treesitter.foldexpr()"
+            vim.wo[0][0].foldlevel = 99
+          else
+            -- treesitter-based indent (experimental)
+            vim.bo.indentexpr = "v:lua.require'nvim-treesitter'.indentexpr()"
+          end
         end,
       })
     end,
